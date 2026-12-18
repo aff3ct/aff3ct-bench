@@ -152,6 +152,8 @@
       <p class="lead">A scenario is a set of constraints (code, channel, throughput, error rate), with the AFF3CT bench that checks them.
       Anyone can propose a scenario, discuss it, and submit a candidate architecture with its implementation reports.
       Every candidate is compared with the others under the same contract.</p>
+      <p class="lead">Published hardware decoders are hard to compare and hard to check: each paper has its own code, its own conditions and its own
+      definition of throughput. A shared contract and a shared bench make results comparable and reproducible. <a href="#/why">Read the motivation</a>.</p>
       <p><a class="btn main" href="#/how">How it works</a><a class="btn" href="#/submit">Submit a candidate</a><a class="btn" href="${REPO}/issues/new/choose">Propose a scenario</a></p>
       <h2>Scenarios <span class="sub">${D.scenarios.length} scenarios, ${n} candidates</span></h2><div class="cards">${cards}</div>`;
   }
@@ -248,6 +250,22 @@
       <a class="btn" href="${REPO}/issues/new?title=${encodeURIComponent('[' + s.id + '/' + x.id + '] ')}">Comment or dispute this entry</a></p>`;
   }
 
+  function why() {
+    app.innerHTML = `<h1>Motivation</h1>
+      <h2>Problem</h2><p class="lead">Hardware FEC decoders are published one paper at a time. Each paper picks its own code length, rate, quantization, iteration count, technology and definition of throughput. The comparison table at the end mixes coded and information throughput, post-layout estimates and measured silicon, average and worst-case figures. Two results are rarely comparable, and a reader cannot tell which one answers a given need.</p>
+        <p class="lead">The numbers are also hard to check. The RTL or the generator behind a result is seldom released, and the error-rate curve shown is not always the curve of the circuit that was implemented.</p>
+        <p class="lead">Finally, the literature is organised by code and by architecture, while a system designer starts from a link: a block size, a rate, a throughput, a target error rate. The question "what is the best decoder for this link?" has no place where it can be asked.</p>
+      <h2>Why now</h2><p class="lead">AFF3CT gives an exact and cheap oracle. A bit-accurate model of a circuit, written as an AFF3CT decoder, runs in the same simulation chain as the reference decoders, and the circuit can be compared with its model word for word, in RTL simulation or with the hardware in the loop. AFF3CT already publishes reference error-rate curves for software decoders; this project extends the same idea to hardware.</p>
+        <p class="lead">At the same time the cost of producing a design is falling: hardware generators, high-level synthesis and coding agents make it possible to explore many architectures quickly. When a design becomes cheap to produce, what becomes scarce is the contract it must meet and the proof that it meets it. That is what a shared bench provides.</p>
+      <h2>Proposal</h2><p class="lead">Write the contract first. A scenario fixes the code or the link, the channel, the interface and the constraints, before any design, and comes with the AFF3CT bench that checks them.</p>
+        <p class="lead">Use the same bench for everyone. The error rate of a candidate is the curve of its bit-accurate model in the bench of the scenario, not a curve drawn in other conditions.</p>
+        <p class="lead">Grade the evidence. A number backed by a tool report or by a measurement with the hardware in the loop does not weigh the same as a number that is only reported, and the page says which is which.</p>
+        <p class="lead">Compute the status. Whether a candidate meets the constraints is derived from its files, never declared.</p>
+        <p class="lead">Keep everything open to discussion. Scenarios, thresholds and entries are files in a repository: anyone can propose a scenario, submit a candidate, or dispute an entry.</p>
+      <h2>Scope</h2><p class="lead">This is not a ranking of people or of papers, and it does not replace publication. Published results are entered as landmarks, marked as such, with the differences from the scenario stated. The aim is that a new result, from a research group, a company or a student project, can be placed next to the others under the same contract, and reproduced.</p>
+      <p style="margin-top:20px"><a class="btn main" href="#/how">How it works</a><a class="btn" href="#/">Scenarios</a></p>`;
+  }
+
   function how() {
     app.innerHTML = `<h1>How it works</h1>
       <p class="lead">Three objects: a scenario, a bench, candidates. Everything is a file in the repository, changes go through pull requests, discussion happens in issues.</p>
@@ -289,6 +307,7 @@
   function route() {
     const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (!p.length) home();
+    else if (p[0] === 'why') why();
     else if (p[0] === 'how') how();
     else if (p[0] === 'submit') submit();
     else if (p[0] === 's' && p.length === 2) { sortKey = null; sortDir = -1; scenarioPage(p[1]); }

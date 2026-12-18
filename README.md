@@ -5,6 +5,48 @@ Open scenarios for hardware FEC decoders, checked against [AFF3CT](https://githu
 This repository is a prototype made to support a discussion. Scenarios, thresholds and verification levels are
 proposals. Nothing here is decided.
 
+## Motivation
+
+**Problem.** Hardware FEC decoders are published one paper at a time. Each paper picks its own code length, rate,
+quantization, iteration count, technology and definition of throughput. The comparison table at the end mixes coded
+and information throughput, post-layout estimates and measured silicon, average and worst-case figures. Two results
+are rarely comparable, and a reader cannot tell which one answers a given need.
+
+The numbers are also hard to check. The RTL or the generator behind a result is seldom released, and the error-rate
+curve shown is not always the curve of the circuit that was implemented.
+
+Finally, the literature is organised by code and by architecture, while a system designer starts from a link: a block
+size, a rate, a throughput, a target error rate. The question "what is the best decoder for this link?" has no place
+where it can be asked.
+
+**Why now.** AFF3CT gives an exact and cheap oracle. A bit-accurate model of a circuit, written as an AFF3CT decoder,
+runs in the same simulation chain as the reference decoders, and the circuit can be compared with its model word for
+word, in RTL simulation or with the hardware in the loop. AFF3CT already publishes reference error-rate curves for
+software decoders; this project extends the same idea to hardware.
+
+At the same time the cost of producing a design is falling: hardware generators, high-level synthesis and coding
+agents make it possible to explore many architectures quickly. When a design becomes cheap to produce, what becomes
+scarce is the contract it must meet and the proof that it meets it. That is what a shared bench provides.
+
+**Proposal.** Write the contract first. A scenario fixes the code or the link, the channel, the interface and the
+constraints, before any design, and comes with the AFF3CT bench that checks them.
+
+Use the same bench for everyone. The error rate of a candidate is the curve of its bit-accurate model in the bench of
+the scenario, not a curve drawn in other conditions.
+
+Grade the evidence. A number backed by a tool report or by a measurement with the hardware in the loop does not weigh
+the same as a number that is only reported, and the page says which is which.
+
+Compute the status. Whether a candidate meets the constraints is derived from its files, never declared.
+
+Keep everything open to discussion. Scenarios, thresholds and entries are files in a repository: anyone can propose a
+scenario, submit a candidate, or dispute an entry.
+
+**Scope.** This is not a ranking of people or of papers, and it does not replace publication. Published results are
+entered as landmarks, marked as such, with the differences from the scenario stated. The aim is that a new result,
+from a research group, a company or a student project, can be placed next to the others under the same contract, and
+reproduced.
+
 ## Idea
 
 - A **scenario** is a contract written before any design: a code (or only a block size and a rate), a channel, an
