@@ -17,8 +17,10 @@ proposals. Nothing here is decided.
 
 ## Look at it
 
-Open `site/index.html` in a browser (no server needed). The page is static and reads `site/data.js`, generated from
-the YAML files.
+https://aff3ct.github.io/aff3ct-bench/
+
+Or open `site/index.html` in a browser (no server needed). The page is static and reads `site/data.js`, generated
+from the YAML files.
 
 ## Layout
 
