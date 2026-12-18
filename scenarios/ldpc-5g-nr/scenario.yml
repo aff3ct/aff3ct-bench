@@ -1,8 +1,8 @@
-title: 5G NR LDPC hardware decoder
+title: 5G NR LDPC decoder
 status: draft
-tags: [LDPC, 5G NR, flexible, FPGA, ASIC]
+tags: [LDPC, 5G NR, flexible, FPGA, ASIC, CPU, GPU]
 summary: >
-  A hardware decoder for the 5G NR LDPC codes. Draft scenario: the operating points (base graph,
+  A decoder for the 5G NR LDPC codes, on any target. Draft scenario: the operating points (base graph,
   lifting size, rate, number of iterations) and the flexibility required from a candidate are still
   to be agreed. The entries below are published results, given as landmarks.
 context: >

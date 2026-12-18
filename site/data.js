@@ -2,22 +2,24 @@ window.BENCH = {
  "levels": [
   "Reported",
   "Model",
-  "RTL",
+  "Bit-exact",
   "Implemented",
   "Measured"
  ],
  "scenarios": [
   {
-   "title": "5G NR LDPC hardware decoder",
+   "title": "5G NR LDPC decoder",
    "status": "draft",
    "tags": [
     "LDPC",
     "5G NR",
     "flexible",
     "FPGA",
-    "ASIC"
+    "ASIC",
+    "CPU",
+    "GPU"
    ],
-   "summary": "A hardware decoder for the 5G NR LDPC codes. Draft scenario: the operating points (base graph, lifting size, rate, number of iterations) and the flexibility required from a candidate are still to be agreed. The entries below are published results, given as landmarks.\n",
+   "summary": "A decoder for the 5G NR LDPC codes, on any target. Draft scenario: the operating points (base graph, lifting size, rate, number of iterations) and the flexibility required from a candidate are still to be agreed. The entries below are published results, given as landmarks.\n",
    "context": "The most implemented code of the decade and the hardest to compare: every paper picks its own code length, rate, iteration count and throughput definition.\n",
    "code": {
     "family": "LDPC (5G NR)",
@@ -1199,8 +1201,10 @@ window.BENCH = {
     "polar",
     "SCL",
     "CRC",
-    "folded",
-    "FPGA"
+    "FPGA",
+    "ASIC",
+    "CPU",
+    "GPU"
    ],
    "summary": "List decoding of a long, high-rate polar code with a 32-bit CRC. Throughput is not the first objective here: the scenario asks for the error-rate gain of the list at the lowest hardware cost, with the list size left to the candidate.\n",
    "context": "The opposite corner of the design space from the unrolled scenarios: one datapath reused over many cycles, memory-dominated, where the trade-off is list size against area and clock frequency.\n",
@@ -1550,7 +1554,9 @@ window.BENCH = {
     "very high throughput",
     "optical",
     "FPGA",
-    "ASIC"
+    "ASIC",
+    "CPU",
+    "GPU"
    ],
    "summary": "A scenario defined by the link, not by the code: 320 information bits in 400 transmitted bits, more than 100 Gb/s of information throughput, and a target frame error rate. Any code family is allowed. A candidate is an encoder and decoder pair.\n",
    "context": "Very high throughput links with short frames (optical interconnects, sub-THz backhaul). The point of the scenario is to compare families (polar, LDPC, turbo, product codes) under the same contract.\n",

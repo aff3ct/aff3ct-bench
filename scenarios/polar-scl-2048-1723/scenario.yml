@@ -1,6 +1,6 @@
 title: CRC-aided SCL polar decoder, (2048,1723), CRC-32
 status: open
-tags: [polar, SCL, CRC, folded, FPGA]
+tags: [polar, SCL, CRC, FPGA, ASIC, CPU, GPU]
 summary: >
   List decoding of a long, high-rate polar code with a 32-bit CRC. Throughput is not the first
   objective here: the scenario asks for the error-rate gain of the list at the lowest hardware cost,

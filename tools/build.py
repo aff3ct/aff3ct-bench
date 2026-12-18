@@ -12,10 +12,10 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LEVELS = ["Reported", "Model", "RTL", "Implemented", "Measured"]
+LEVELS = ["Reported", "Model", "Bit-exact", "Implemented", "Measured"]
 METRICS = {
     "clock_mhz", "coded_throughput_gbps", "info_throughput_gbps", "latency_cycles", "lut", "ff", "bram",
-    "dsp", "area_mm2", "power_w", "energy_pj_per_bit",
+    "dsp", "cores", "area_mm2", "power_w", "energy_pj_per_bit",
 }
 OPS = {">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b}
 errors = []
@@ -75,6 +75,8 @@ def load():
         for path in sorted((sdir / "submissions").glob("*.yml")):
             sub = yaml.safe_load(path.read_text())
             need(path, sub, ["title", "kind", "date", "authors", "source", "target", "metrics", "verification"])
+            if (sub.get("target") or {}).get("class") not in ("FPGA", "ASIC", "CPU", "GPU"):
+                err(path, "target.class must be FPGA, ASIC, CPU or GPU")
             if sub.get("kind") not in ("submitted", "literature"):
                 err(path, "kind must be submitted or literature")
             for k in sub.get("metrics") or {}:

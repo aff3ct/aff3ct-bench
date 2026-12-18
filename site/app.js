@@ -12,14 +12,14 @@
   const LABEL = {
     clock_mhz: 'Clock (MHz)', coded_throughput_gbps: 'Coded throughput (Gb/s)', info_throughput_gbps: 'Info. throughput (Gb/s)',
     latency_cycles: 'Latency (cycles)', lut: 'LUT', ff: 'FF', bram: 'BRAM', dsp: 'DSP', area_mm2: 'Area (mm²)',
-    power_w: 'Power (W)', energy_pj_per_bit: 'Energy (pJ/bit)',
+    cores: 'Cores', power_w: 'Power (W)', energy_pj_per_bit: 'Energy (pJ/bit)',
   };
   const LEVEL_TEXT = [
     'Numbers reported, nothing to check them against.',
-    'A bit-accurate software model of the circuit runs in the scenario bench: the error-rate curve is the model\'s.',
-    'The RTL is simulated and gives the same decoded words as the model, frame by frame.',
-    'Placed and routed: resources and timing come from tool reports attached to the entry.',
-    'Hardware in the loop: the real circuit decodes the frames of the bench, every word compared with the model.',
+    'The decoder, or a bit-accurate software model of the circuit, runs in the scenario bench: the error-rate curve comes from it.',
+    'The implementation gives the same decoded words as the model, frame by frame: RTL simulation for a circuit; a software decoder is its own model.',
+    'Built for the target: place and route reports for a circuit, build recipe and compiler flags for software.',
+    'Measured on the real target: hardware in the loop for a circuit, throughput measured on the named machine for software.',
   ];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = v => {
@@ -148,11 +148,11 @@
         ${best ? `<span>best within constraints: ${thr(best)}</span>` : ''}</div></a>`;
     }).join('');
     const n = D.scenarios.reduce((a, s) => a + s.submissions.length, 0);
-    app.innerHTML = `<h1>Open scenarios for hardware FEC decoders</h1>
+    app.innerHTML = `<h1>Open scenarios for FEC decoder implementations</h1>
       <p class="lead">A scenario is a set of constraints (code, channel, throughput, error rate), with the AFF3CT bench that checks them.
-      Anyone can propose a scenario, discuss it, and submit a candidate architecture with its implementation reports.
+      Anyone can propose a scenario, discuss it, and submit a candidate implementation with its reports, on any target: FPGA, ASIC, CPU or GPU.
       Every candidate is compared with the others under the same contract.</p>
-      <p class="lead">Published hardware decoders are hard to compare and hard to check: each paper has its own code, its own conditions and its own
+      <p class="lead">Published decoder implementations are hard to compare and hard to check: each paper has its own code, its own conditions and its own
       definition of throughput. A shared contract and a shared bench make results comparable and reproducible. <a href="#/why">Read the motivation</a>.</p>
       <p><a class="btn main" href="#/how">How it works</a><a class="btn" href="#/submit">Submit a candidate</a><a class="btn" href="${REPO}/issues/new/choose">Propose a scenario</a></p>
       <h2>Scenarios <span class="sub">${D.scenarios.length} scenarios, ${n} candidates</span></h2><div class="cards">${cards}</div>`;
@@ -162,7 +162,7 @@
   function scenarioPage(id) {
     const s = scenario(id);
     if (!s) return notFound();
-    const cols = ['coded_throughput_gbps', 'info_throughput_gbps', 'clock_mhz', 'latency_cycles', 'lut', 'ff', 'bram', 'area_mm2', 'energy_pj_per_bit']
+    const cols = ['coded_throughput_gbps', 'info_throughput_gbps', 'clock_mhz', 'latency_cycles', 'lut', 'ff', 'bram', 'cores', 'area_mm2', 'energy_pj_per_bit']
       .filter(k => s.submissions.some(x => x.metrics[k] != null));
     const key = sortKey && cols.includes(sortKey) ? sortKey : s.ranking.y;
     let subs = s.submissions.filter(x => !onlyOk || x.status === 'pass');
@@ -252,14 +252,14 @@
 
   function why() {
     app.innerHTML = `<h1>Motivation</h1>
-      <h2>Problem</h2><p class="lead">Hardware FEC decoders are published one paper at a time. Each paper picks its own code length, rate, quantization, iteration count, technology and definition of throughput. The comparison table at the end mixes coded and information throughput, post-layout estimates and measured silicon, average and worst-case figures. Two results are rarely comparable, and a reader cannot tell which one answers a given need.</p>
-        <p class="lead">The numbers are also hard to check. The RTL or the generator behind a result is seldom released, and the error-rate curve shown is not always the curve of the circuit that was implemented.</p>
+      <h2>Problem</h2><p class="lead">Implementations of FEC decoders, on FPGA, ASIC, CPU or GPU, are published one paper at a time. Each paper picks its own code length, rate, quantization, iteration count, target and definition of throughput. The comparison table at the end mixes coded and information throughput, post-layout estimates and measured silicon, average and worst-case figures. Two results are rarely comparable, and a reader cannot tell which one answers a given need.</p>
+        <p class="lead">The numbers are also hard to check. The source code, the RTL or the generator behind a result is seldom released, and the error-rate curve shown is not always the curve of the implementation that was measured.</p>
         <p class="lead">Finally, the literature is organised by code and by architecture, while a system designer starts from a link: a block size, a rate, a throughput, a target error rate. The question "what is the best decoder for this link?" has no place where it can be asked.</p>
-      <h2>Why now</h2><p class="lead">AFF3CT gives an exact and cheap oracle. A bit-accurate model of a circuit, written as an AFF3CT decoder, runs in the same simulation chain as the reference decoders, and the circuit can be compared with its model word for word, in RTL simulation or with the hardware in the loop. AFF3CT already publishes reference error-rate curves for software decoders; this project extends the same idea to hardware.</p>
-        <p class="lead">At the same time the cost of producing a design is falling: hardware generators, high-level synthesis and coding agents make it possible to explore many architectures quickly. When a design becomes cheap to produce, what becomes scarce is the contract it must meet and the proof that it meets it. That is what a shared bench provides.</p>
+      <h2>Why now</h2><p class="lead">AFF3CT gives an exact and cheap oracle. A software decoder, or the bit-accurate model of a circuit, written as an AFF3CT module, runs in the same simulation chain as the reference decoders. A software implementation is measured where it runs; a circuit is compared with its model word for word, in RTL simulation or with the hardware in the loop. AFF3CT already publishes reference error-rate curves; this project extends the idea to implementations on any target: throughput, latency, resources and energy.</p>
+        <p class="lead">At the same time the cost of producing a design is falling: code and hardware generators, high-level synthesis and coding agents make it possible to explore many architectures quickly. When a design becomes cheap to produce, what becomes scarce is the contract it must meet and the proof that it meets it. That is what a shared bench provides.</p>
       <h2>Proposal</h2><p class="lead">Write the contract first. A scenario fixes the code or the link, the channel, the interface and the constraints, before any design, and comes with the AFF3CT bench that checks them.</p>
-        <p class="lead">Use the same bench for everyone. The error rate of a candidate is the curve of its bit-accurate model in the bench of the scenario, not a curve drawn in other conditions.</p>
-        <p class="lead">Grade the evidence. A number backed by a tool report or by a measurement with the hardware in the loop does not weigh the same as a number that is only reported, and the page says which is which.</p>
+        <p class="lead">Use the same bench for everyone. The error rate of a candidate is the curve of its decoder, or of the bit-accurate model of its circuit, in the bench of the scenario, not a curve drawn in other conditions.</p>
+        <p class="lead">Grade the evidence. A number backed by a tool report or by a measurement on the real target does not weigh the same as a number that is only reported, and the page says which is which.</p>
         <p class="lead">Compute the status. Whether a candidate meets the constraints is derived from its files, never declared.</p>
         <p class="lead">Keep everything open to discussion. Scenarios, thresholds and entries are files in a repository: anyone can propose a scenario, submit a candidate, or dispute an entry.</p>
       <h2>Scope</h2><p class="lead">This is not a ranking of people or of papers, and it does not replace publication. Published results are entered as landmarks, marked as such, with the differences from the scenario stated. The aim is that a new result, from a research group, a company or a student project, can be placed next to the others under the same contract, and reproduced.</p>
@@ -270,11 +270,11 @@
     app.innerHTML = `<h1>How it works</h1>
       <p class="lead">Three objects: a scenario, a bench, candidates. Everything is a file in the repository, changes go through pull requests, discussion happens in issues.</p>
       <h2>Scenario</h2><p class="lead">A contract written before any design: the code (or only its size and rate when the family is free), the channel, the interface, and constraints
-      on throughput, error rate and verification. Examples: very high throughput optical link with a given block size; hardware 5G LDPC decoder; fully pipelined SC decoder.</p>
+      on throughput, error rate and verification. Examples: very high throughput optical link with a given block size; 5G LDPC decoder; fully pipelined SC decoder.</p>
       <h2>Bench</h2><p class="lead">Each scenario comes with an AFF3CT command line that gives the reference curve, and with a harness: the AFF3CT chain around the candidate.
-      A candidate brings a bit-accurate software model of its circuit as an AFF3CT decoder (or an encoder and decoder pair). The error-rate curve of the entry is the curve of that model,
-      and the circuit is checked against the model word for word.</p>
-      <h2>Candidate</h2><p class="lead">An architecture and its implementation: target, throughput, latency, resources or area, power when known, and the reports that support the numbers.
+      A software candidate is an AFF3CT decoder (or an encoder and decoder pair) and runs in the bench as it is. A circuit brings a bit-accurate software model of itself as an AFF3CT decoder:
+      the error-rate curve of the entry is the curve of that model, and the circuit is checked against the model word for word.</p>
+      <h2>Candidate</h2><p class="lead">An implementation on a named target (FPGA, ASIC, CPU, GPU): throughput, latency, resources, area or cores, power when known, and the reports that support the numbers.
       Published results can be entered as landmarks; they are marked as such and are not re-run.</p>
       <h2>Verification levels</h2>
       <table class="levels">${D.levels.map((l, i) => `<tr><td>${badge('lvl', 'L' + i + ' ' + l)}</td><td>${esc(LEVEL_TEXT[i])}</td></tr>`).join('')}</table>
@@ -282,19 +282,18 @@
       The error rate at the required Eb/N0 is interpolated on the curve of the model. A candidate with a missing number is incomplete, not rejected.</p>
       <h2>To be decided</h2><ul class="q">
         <li>Who validates a scenario, and when is it frozen?</li>
-        <li>Do the maintainers re-run candidates (model in CI, place and route on a shared machine), or do they only check the attached reports?</li>
-        <li>How to compare across FPGA families and ASIC nodes: separate tracks, or normalised metrics?</li>
+        <li>Do the maintainers re-run candidates (model in CI, place and route or throughput measurement on a shared machine), or do they only check the attached reports?</li>
+        <li>How to compare across targets (FPGA families, ASIC nodes, CPUs, GPUs): one table, separate tracks, or normalised metrics?</li>
         <li>Is the design flow part of an entry (hand-written RTL, generator, HLS, agent-assisted)?</li>
-        <li>Licence required from a candidate: open source only, or closed designs with open reports?</li>
-        <li>Software decoders (CPU, GPU) in the same scenarios, or a separate board?</li></ul>`;
+        <li>Licence required from a candidate: open source only, or closed designs with open reports?</li></ul>`;
   }
 
   function submit() {
     app.innerHTML = `<h1>Submit</h1>
       <h2>A candidate</h2><ol class="steps">
         <li>Pick a scenario and read its contract and its bench.</li>
-        <li>Write the bit-accurate model of your circuit as an AFF3CT decoder and run it in the harness of the scenario: this gives the error-rate curve.</li>
-        <li>Check the circuit against the model (RTL simulation, then hardware in the loop if you can) and run place and route.</li>
+        <li>Run your decoder in the harness of the scenario: the AFF3CT module itself for software, the bit-accurate model of the circuit for hardware. This gives the error-rate curve.</li>
+        <li>Measure on the target. For a circuit: check it against the model (RTL simulation, then hardware in the loop if you can) and run place and route. For software: measure throughput and latency on a named machine, with the build recipe.</li>
         <li>Add one file <code>scenarios/&lt;scenario&gt;/submissions/&lt;name&gt;.yml</code> with the numbers, the source (repository and commit) and the verification level. Template: <a href="${REPO}/blob/main/docs/candidate-template.yml">docs/candidate-template.yml</a>.</li>
         <li>Run <code>tools/build.py</code> and open a pull request. The checks validate the file and compute the status against the constraints.</li></ol>
       <h2>A scenario</h2><p class="lead">Open an issue with the scenario form: application, code, channel, constraints, and the AFF3CT command of the reference.

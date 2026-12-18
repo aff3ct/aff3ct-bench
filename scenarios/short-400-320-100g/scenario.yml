@@ -1,6 +1,6 @@
 title: Short block, rate 0.8, 100 Gb/s class (400,320)
 status: open
-tags: [any code, short block, very high throughput, optical, FPGA, ASIC]
+tags: [any code, short block, very high throughput, optical, FPGA, ASIC, CPU, GPU]
 summary: >
   A scenario defined by the link, not by the code: 320 information bits in 400 transmitted bits,
   more than 100 Gb/s of information throughput, and a target frame error rate. Any code family is

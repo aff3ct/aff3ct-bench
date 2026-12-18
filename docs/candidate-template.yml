@@ -9,13 +9,13 @@ source:
   commit: abc1234
   path: path/in/the/repository
 target:
-  class: FPGA                  # FPGA or ASIC
-  device: device or technology
+  class: FPGA                  # FPGA, ASIC, CPU or GPU
+  device: device, technology, or processor and machine
   node_nm: 16
-  tool: tool and version, in context or out of context
+  tool: tool and version (in or out of context), or compiler and flags
 code: only when the scenario leaves the code free   # optional
 architecture:
-  summary: What the circuit is, in two sentences.
+  summary: What the implementation is, in two sentences.
   quantization: channel and internal LLR formats
   parameters: generator parameters, if any
 metrics:                       # report what you have, leave the rest out
@@ -26,9 +26,9 @@ metrics:                       # report what you have, leave the rest out
   lut: 30786
   ff: 28574
   bram: 0
-  # dsp, area_mm2, power_w, energy_pj_per_bit
+  # dsp, cores, area_mm2, power_w, energy_pj_per_bit
 verification:
-  level: 3                     # 0 reported, 1 model, 2 RTL, 3 implemented, 4 measured
+  level: 3                     # 0 reported, 1 model, 2 bit-exact, 3 implemented, 4 measured
   frames: 2000                 # frames compared with the model
   mismatches: 0
   notes: How the numbers were obtained, and what is outside the perimeter.
