@@ -1,0 +1,40 @@
+title: CRC-aided SCL polar decoder, (2048,1723), CRC-32
+status: open
+tags: [polar, SCL, CRC, folded, FPGA]
+summary: >
+  List decoding of a long, high-rate polar code with a 32-bit CRC. Throughput is not the first
+  objective here: the scenario asks for the error-rate gain of the list at the lowest hardware cost,
+  with the list size left to the candidate.
+context: >
+  The opposite corner of the design space from the unrolled scenarios: one datapath reused over
+  many cycles, memory-dominated, where the trade-off is list size against area and clock frequency.
+code:
+  family: polar
+  N: 2048
+  K: 1723
+  construction: Gaussian approximation, designed at Eb/N0 = 4.5 dB, CRC-32 (GZIP), 1755 non-frozen positions
+channel: BPSK over AWGN, soft input (quantized LLRs, format free)
+interface: free (serial or parallel LLR input)
+constraints:
+  - {metric: info_throughput_gbps, op: ">=", value: 0.01, label: Information throughput, unit: Gb/s}
+  - {metric: fer, at_ebn0: 4.25, op: "<=", value: 1.0e-3, label: FER at Eb/N0 = 4.25 dB}
+  - {metric: verification, op: ">=", value: 2, label: Verification level}
+ranking: {x: lut, y: info_throughput_gbps}
+bench:
+  aff3ct: >-
+    aff3ct -C POLAR -K 1723 -N 2048 --crc-type 32-GZIP --dec-type SCL -L 8
+    --enc-fb-gen-method GA --enc-fb-noise 0.4592 -m 3.5 -M 4.75 -s 0.25
+  aff3ct_note: >-
+    --enc-fb-noise is the noise standard deviation of the design point
+    (0.4592 is Eb/N0 = 4.5 dB at rate 1723/2048). Command to be cross-checked against the harness.
+  harness:
+    repo: https://github.com/bonben/hw-aff3ct
+    path: Polar_SC/bench
+    command: polar_scl_folded_bench --N 2048 --K 1755 --L 8 --qp 8 --fmax 16 --crc 32-GZIP --design-ebn0 4.5 --scale 4
+    note: Floating-point SC and SCL, quantized SCL and the bit-accurate model of the folded circuit, side by side.
+reference:
+  label: AFF3CT floating-point SCL, L = 8
+  fer: [[3.5,5.157e-2],[3.75,7.374e-3],[4.0,6.534e-4],[4.25,5.409e-5],[4.5,4.682e-6]]
+open_questions:
+  - One scenario per list size, or the list size left free as it is here?
+  - Is average latency enough, or must the worst case be reported?

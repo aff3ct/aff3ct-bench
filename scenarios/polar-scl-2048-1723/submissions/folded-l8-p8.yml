@@ -1,0 +1,39 @@
+title: Folded SCL, L=8, 8 LLRs per path and per cycle
+kind: submitted
+date: '2026-12-18'
+authors:
+- M. Léonardon
+source:
+  repo: https://github.com/bonben/hw-aff3ct
+  commit: a06c3fc
+  path: Polar_SC
+target:
+  class: FPGA
+  device: AMD Zynq UltraScale+ XCZU19EG
+  node_nm: 16
+  tool: Vivado 2024.1, out of context
+architecture:
+  summary: One datapath reused over the whole tree, microprogram derived from the frozen set, fast leaves.
+  quantization: 4-bit channel LLRs, 6-bit internal LLRs, 8-bit path metrics
+  parameters: L=8, p=8, largest fast leaf f=8
+metrics:
+  clock_mhz: 200.0
+  coded_throughput_gbps: 0.0567
+  info_throughput_gbps: 0.047700000000000006
+  latency_cycles: 7230
+  lut: 19697
+  ff: 16701
+  bram: 65.5
+verification:
+  level: 3
+  frames: 300
+  mismatches: 0
+  notes: RTL identical to the bit-accurate model in xsim. Place and route out of context with positive slack. Latency
+    is the average number of cycles per frame, CRC check included.
+fer:
+- - 3.75
+  - 0.01894
+- - 4.0
+  - 0.002167
+- - 4.25
+  - 0.0001679

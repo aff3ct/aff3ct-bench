@@ -1,0 +1,44 @@
+title: Fully pipelined SC polar decoder, (1024,512)
+status: open
+tags: [polar, SC, unrolled, FPGA, ASIC]
+summary: >
+  One codeword in and one codeword out at every clock cycle. Successive cancellation decoding of a
+  rate-1/2 polar code of length 1024, fully unrolled and pipelined. The question is how much area and
+  how much clock frequency it takes, on which device, for which loss against floating-point SC.
+context: >
+  Reference point of the unrolled polar decoder literature since 2015. A good first scenario: the
+  architecture is regular, the oracle is exact and cheap, and published numbers exist.
+code:
+  family: polar
+  N: 1024
+  K: 512
+  construction: Gaussian approximation, designed at Eb/N0 = 2.5 dB, no CRC, systematic encoding
+channel: BPSK over AWGN, soft input (quantized LLRs, format free)
+interface: N channel LLRs in parallel per clock cycle, N hard decisions out
+constraints:
+  - {metric: coded_throughput_gbps, op: ">=", value: 50, label: Coded throughput, unit: Gb/s}
+  - {metric: fer, at_ebn0: 3.5, op: "<=", value: 1.0e-3, label: FER at Eb/N0 = 3.5 dB}
+  - {metric: verification, op: ">=", value: 2, label: Verification level}
+ranking: {x: lut, y: coded_throughput_gbps}
+bench:
+  aff3ct: >-
+    aff3ct -C POLAR -K 512 -N 1024 --dec-type SC --dec-implem FAST
+    --enc-fb-gen-method GA --enc-fb-noise 0.7499 -m 1 -M 4 -s 0.25
+  aff3ct_note: >-
+    --enc-fb-noise is the noise standard deviation of the design point
+    (0.7499 is Eb/N0 = 2.5 dB at rate 1/2).
+  harness:
+    repo: https://github.com/bonben/hw-aff3ct
+    path: Polar_SC/bench
+    command: polar_sc_bench --N 1024 --K 512 --qc 3 --qi 4 --ebn0 1:0.25:4
+    note: >-
+      AFF3CT chain (source, systematic encoder, BPSK, AWGN) with four decoders side by side:
+      floating-point SC, quantized SC, the bit-accurate model of the circuit, and the FPGA itself
+      through a serial port (--fpga). Every decoded word of the circuit is compared with the model.
+reference:
+  label: AFF3CT floating-point SC
+  fer: [[1.0,7.325e-1],[1.5,3.601e-1],[2.0,8.212e-2],[2.5,1.257e-2],[3.0,1.223e-3],[3.5,1.030e-4],[4.0,9.700e-6]]
+open_questions:
+  - Should the frozen set be imposed (file in the scenario) or only the design rule?
+  - Decoder alone (out of context) or with the interfaces that bring N LLRs per cycle?
+  - How to compare FPGA families and ASIC nodes in one table (normalisation or separate tracks)?

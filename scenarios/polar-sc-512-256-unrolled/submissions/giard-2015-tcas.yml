@@ -1,0 +1,29 @@
+title: Fast-SSC unrolled, deeply pipelined (Giard et al.)
+kind: literature
+date: '2015'
+authors:
+- P. Giard
+- G. Sarkis
+- C. Thibeault
+- W. J. Gross
+source:
+  paper: 'Unrolled Polar Decoders, Part I: Hardware Architectures, arXiv:1505.01459v1'
+  url: https://arxiv.org/abs/1505.01459v1
+target:
+  class: FPGA
+  device: Altera Stratix IV EP4SGX530
+  node_nm: 40
+  tool: as published
+architecture:
+  summary: Fast-SSC, fully unrolled, deep pipeline.
+  quantization: 5.4.0 (as published)
+metrics:
+  clock_mhz: 275
+  coded_throughput_gbps: 141.1
+  info_throughput_gbps: 70.55
+  lut: 64723
+  ff: 105687
+verification:
+  level: 3
+  notes: 'Numbers copied from the paper (full text read). Not re-run on this bench: frozen set and quantization
+    differ from the scenario.'

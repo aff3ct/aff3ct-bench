@@ -1,0 +1,42 @@
+title: Shortened polar (400,320), unrolled SCL L=2, CRC-4
+kind: submitted
+date: '2026-12-18'
+authors:
+- M. Léonardon
+source:
+  repo: https://github.com/bonben/hw-aff3ct
+  commit: a06c3fc
+  path: Polar_SC
+target:
+  class: FPGA
+  device: AMD Virtex UltraScale+ XCVU13P
+  node_nm: 16
+  tool: Vivado 2024.1, out of context
+code: Polar, mother code 512 shortened by 112, 4-bit CRC (324 non-frozen positions), Gaussian approximation at Eb/N0
+  = 5 dB
+architecture:
+  summary: Fully unrolled SC list decoder, list size 2, CRC selection at the output.
+  quantization: sign-magnitude, 4-bit channel LLRs, 6-bit internal LLRs, 8-bit path metrics
+metrics:
+  clock_mhz: 333.3
+  coded_throughput_gbps: 133.3
+  info_throughput_gbps: 106.7
+  lut: 50050
+  ff: 69222
+  bram: 212
+verification:
+  level: 3
+  mismatches: 0
+  notes: 'Place and route out of context, 3.0 ns requested and met (estimated fmax 350 MHz). RTL against model:
+    frame count not recorded in this entry, to be completed.'
+fer:
+- - 4.0
+  - 0.01348
+- - 4.5
+  - 0.001357
+- - 5.0
+  - 0.0001036
+- - 5.5
+  - 9.032e-06
+- - 6.0
+  - 2.667e-07

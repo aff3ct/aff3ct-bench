@@ -1,0 +1,51 @@
+title: Unrolled SC, budget 2, direct computation of g, 200 MHz
+kind: submitted
+date: '2026-12-16'
+authors:
+- M. Léonardon
+source:
+  repo: https://github.com/bonben/hw-aff3ct
+  commit: a06c3fc
+  path: Polar_SC
+target:
+  class: FPGA
+  device: AMD Artix-7 XC7A100T (Nexys A7-100T board)
+  node_nm: 28
+  tool: Vivado 2024.1
+architecture:
+  summary: Fully unrolled SC generated in Chisel. Rate-0, rate-1, SPC and repetition pruning. Pipeline registers
+    inserted automatically from a logic-depth budget.
+  quantization: sign-magnitude, 3-bit channel LLRs, 4-bit internal LLRs
+  parameters: budget 2, direct computation of g
+metrics:
+  clock_mhz: 200
+  coded_throughput_gbps: 102.4
+  info_throughput_gbps: 51.2
+  latency_cycles: 135
+  lut: 30786
+  ff: 28574
+  bram: 0
+  power_w: 1.484
+verification:
+  level: 4
+  frames: 60000000000
+  mismatches: 0
+  notes: 'Board in the loop at full rate, 0 mismatch with the bit-accurate model. Core voltage during the test:
+    0.954 V. Power is the Vivado estimate for the whole board design, not a measurement.'
+fer:
+- - 1.0
+  - 0.7355
+- - 1.5
+  - 0.4414
+- - 2.0
+  - 0.1852
+- - 2.5
+  - 0.05133
+- - 3.0
+  - 0.01014
+- - 3.5
+  - 0.001657
+- - 4.0
+  - 0.0002155
+- - 4.5
+  - 2.53e-05

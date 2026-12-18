@@ -1,0 +1,40 @@
+title: Short block, rate 0.8, 100 Gb/s class (400,320)
+status: open
+tags: [any code, short block, very high throughput, optical, FPGA, ASIC]
+summary: >
+  A scenario defined by the link, not by the code: 320 information bits in 400 transmitted bits,
+  more than 100 Gb/s of information throughput, and a target frame error rate. Any code family is
+  allowed. A candidate is an encoder and decoder pair.
+context: >
+  Very high throughput links with short frames (optical interconnects, sub-THz backhaul). The point
+  of the scenario is to compare families (polar, LDPC, turbo, product codes) under the same contract.
+code:
+  family: free
+  N: 400
+  K: 320
+  construction: free (the candidate brings its encoder; it must be available as an AFF3CT module or model)
+channel: BPSK over AWGN, soft input
+interface: 400 channel LLRs per frame, 320 information bits out
+constraints:
+  - {metric: info_throughput_gbps, op: ">=", value: 100, label: Information throughput, unit: Gb/s}
+  - {metric: fer, at_ebn0: 6.0, op: "<=", value: 1.0e-4, label: FER at Eb/N0 = 6.0 dB}
+  - {metric: verification, op: ">=", value: 2, label: Verification level}
+ranking: {x: lut, y: info_throughput_gbps}
+bench:
+  aff3ct_note: >-
+    No single AFF3CT command line: the code is free. The harness below runs the AFF3CT chain around
+    the candidate's bit-accurate model; each candidate documents its own command.
+  harness:
+    repo: https://github.com/bonben/hw-aff3ct
+    path: Polar_SC/bench
+    command: polar_sc_bench --N 512 --M 400 --K 320 --qc 4 --qi 6 --scale 4 --design-ebn0 5 --ebn0 3:0.5:7
+    note: >-
+      Example for a polar candidate: mother code of length 512 shortened to 400 (the last 112
+      positions are not transmitted and enter the decoder as saturated LLRs).
+reference:
+  label: Floating-point SC, shortened polar (400,320)
+  fer: [[3.0,3.697e-1],[3.5,1.382e-1],[4.0,3.033e-2],[4.5,5.342e-3],[5.0,4.717e-4],[5.5,6.974e-5],[6.0,6.222e-6],[6.5,8.013e-7],[7.0,1.200e-7]]
+open_questions:
+  - Which reference curve for a code-agnostic scenario: a finite-length bound (normal approximation) rather than one decoder?
+  - Are the interfaces (serial links bringing 400 LLRs per cycle) inside or outside the perimeter?
+  - Fixed latency budget, or latency reported only?

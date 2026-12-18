@@ -1,0 +1,29 @@
+title: Generalized adjusted min-sum, block-parallel (Ren et al.)
+kind: literature
+date: '2024'
+authors:
+- Y. Ren
+- H. Harb
+- Y. Shen
+- A. Balatsoukas-Stimming
+- A. Burg
+source:
+  paper: 'A Generalized Adjusted Min-Sum Decoder for 5G LDPC Codes: Algorithm and Implementation, IEEE TCAS-I, 2024,
+    arXiv:2310.15801'
+  url: https://arxiv.org/abs/2310.15801
+target:
+  class: ASIC
+  device: 28 nm CMOS, post-layout
+  node_nm: 28
+  tool: as published
+architecture:
+  summary: Block-parallel, flexible over the 5G NR codes (N up to 26112), 4 iterations at peak throughput.
+metrics:
+  clock_mhz: 895
+  info_throughput_gbps: 24.42
+  area_mm2: 1.823
+  energy_pj_per_bit: 12.56
+verification:
+  level: 3
+  notes: Numbers copied from the paper (full text read). Peak throughput; whether coded or information is not stated
+    in our notes. Not re-run on this bench.

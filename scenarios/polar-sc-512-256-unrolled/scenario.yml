@@ -1,0 +1,41 @@
+title: Fully pipelined SC polar decoder, (512,256)
+status: open
+tags: [polar, SC, unrolled, FPGA]
+summary: >
+  Same question as the (1024,512) scenario at half the length: one codeword per clock cycle, fully
+  unrolled successive cancellation. Small enough to fit a low-cost FPGA board, so that candidates
+  can be measured with the hardware in the loop.
+context: >
+  Entry scenario for hardware-in-the-loop verification: a 100 Gb/s class decoder on a board that
+  costs a few hundred euros.
+code:
+  family: polar
+  N: 512
+  K: 256
+  construction: Gaussian approximation, designed at Eb/N0 = 2.5 dB, no CRC, systematic encoding
+channel: BPSK over AWGN, soft input (quantized LLRs, format free)
+interface: N channel LLRs in parallel per clock cycle, N hard decisions out
+constraints:
+  - {metric: coded_throughput_gbps, op: ">=", value: 50, label: Coded throughput, unit: Gb/s}
+  - {metric: fer, at_ebn0: 4.0, op: "<=", value: 1.0e-3, label: FER at Eb/N0 = 4.0 dB}
+  - {metric: verification, op: ">=", value: 2, label: Verification level}
+ranking: {x: lut, y: coded_throughput_gbps}
+bench:
+  aff3ct: >-
+    aff3ct -C POLAR -K 256 -N 512 --dec-type SC --dec-implem FAST
+    --enc-fb-gen-method GA --enc-fb-noise 0.7499 -m 1 -M 4.5 -s 0.25
+  aff3ct_note: >-
+    --enc-fb-noise is the noise standard deviation of the design point
+    (0.7499 is Eb/N0 = 2.5 dB at rate 1/2).
+  harness:
+    repo: https://github.com/bonben/hw-aff3ct
+    path: Polar_SC/bench
+    command: polar_sc_bench --N 512 --K 256 --qc 3 --qi 4 --ebn0 1:0.25:4.5 --fpga /dev/ttyUSB1
+    note: >-
+      With --fpga the board is in the loop: each frame goes through the circuit by UART and the
+      decoded word is compared with the bit-accurate model.
+reference:
+  label: AFF3CT floating-point SC
+  fer: [[1.0,6.167e-1],[1.5,3.425e-1],[2.0,1.241e-1],[2.5,2.969e-2],[3.0,4.945e-3],[3.5,7.657e-4],[4.0,8.318e-5],[4.5,8.500e-6]]
+open_questions:
+  - Is a board-level constraint (core voltage within specification during the test) part of the scenario?

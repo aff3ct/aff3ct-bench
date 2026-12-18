@@ -1,0 +1,47 @@
+title: Unrolled SC, 3-bit internal LLRs, 100 MHz
+kind: submitted
+date: '2026-12-17'
+authors:
+- M. Léonardon
+source:
+  repo: https://github.com/bonben/hw-aff3ct
+  commit: a06c3fc
+  path: Polar_SC
+target:
+  class: FPGA
+  device: AMD Artix-7 XC7A100T (Nexys A7-100T board)
+  node_nm: 28
+  tool: Vivado 2024.1
+architecture:
+  summary: Fully unrolled SC generated in Chisel. Rate-0, rate-1, SPC and repetition pruning. Pipeline registers
+    inserted automatically from a logic-depth budget; long delay lines in block RAM.
+  quantization: sign-magnitude, 3-bit channel LLRs, 3-bit internal LLRs
+  parameters: budget 4, direct computation of g
+metrics:
+  clock_mhz: 100
+  coded_throughput_gbps: 102.4
+  info_throughput_gbps: 51.2
+  latency_cycles: 123
+  lut: 31181
+  ff: 56367
+  bram: 116
+verification:
+  level: 4
+  mismatches: 0
+  notes: 'Board in the loop, 2 s at full rate, 0 mismatch with the bit-accurate model. Core voltage during the test:
+    0.948 V (below the 0.95 V specification).'
+fer:
+- - 1.0
+  - 0.9094
+- - 1.5
+  - 0.6376
+- - 2.0
+  - 0.3052
+- - 2.5
+  - 0.08008
+- - 3.0
+  - 0.01582
+- - 3.5
+  - 0.002081
+- - 4.0
+  - 0.0003616

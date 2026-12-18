@@ -1,0 +1,28 @@
+title: A 237 Gbps unrolled polar decoder (Giard et al.)
+kind: literature
+date: '2015'
+authors:
+- P. Giard
+- G. Sarkis
+- C. Thibeault
+- W. J. Gross
+source:
+  paper: A 237 Gbps Unrolled Hardware Polar Decoder, Electronics Letters 51(10), 2015, arXiv:1412.6043
+  url: https://arxiv.org/abs/1412.6043
+target:
+  class: FPGA
+  device: Altera Stratix IV EP4SGX530
+  node_nm: 40
+  tool: as published
+architecture:
+  summary: Fast-SSC, fully unrolled.
+  quantization: as published
+metrics:
+  clock_mhz: 231
+  coded_throughput_gbps: 237
+  info_throughput_gbps: 118.5
+  lut: 155858
+  ff: 158185
+verification:
+  level: 3
+  notes: Numbers copied from the paper (full text read). Not re-run on this bench.

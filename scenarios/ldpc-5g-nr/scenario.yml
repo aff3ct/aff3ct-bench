@@ -1,0 +1,31 @@
+title: 5G NR LDPC hardware decoder
+status: draft
+tags: [LDPC, 5G NR, flexible, FPGA, ASIC]
+summary: >
+  A hardware decoder for the 5G NR LDPC codes. Draft scenario: the operating points (base graph,
+  lifting size, rate, number of iterations) and the flexibility required from a candidate are still
+  to be agreed. The entries below are published results, given as landmarks.
+context: >
+  The most implemented code of the decade and the hardest to compare: every paper picks its own
+  code length, rate, iteration count and throughput definition.
+code:
+  family: LDPC (5G NR)
+  N: 16896
+  K: 8448
+  construction: base graph 1, lifting size 384 (proposal)
+channel: BPSK over AWGN, soft input
+interface: free
+constraints:
+  - {metric: info_throughput_gbps, op: ">=", value: 1, label: Information throughput, unit: Gb/s}
+  - {metric: verification, op: ">=", value: 2, label: Verification level}
+ranking: {x: area_mm2, y: info_throughput_gbps}
+bench:
+  aff3ct: >-
+    aff3ct -C LDPC --enc-type LDPC_5G -K 8448 -N 16896 --dec-type BP_HORIZONTAL_LAYERED
+    --dec-implem NMS --dec-norm 0.75 -i 10 -m 0.5 -M 2 -s 0.25
+  aff3ct_note: Draft command, not validated yet. Decoder, normalisation and iteration count are open.
+open_questions:
+  - Which operating points (BG1 and BG2, which lifting sizes, which rates)?
+  - Full flexibility required, or one track per operating point?
+  - Peak throughput at the highest rate, or throughput at a fixed iteration count and rate?
+  - Fixed-point 5G LDPC in AFF3CT needs checking before it can serve as the reference.

@@ -1,0 +1,26 @@
+name: Propose a scenario
+description: A new set of constraints, with its AFF3CT bench
+title: "[scenario] "
+labels: [scenario]
+body:
+  - type: textarea
+    id: application
+    attributes: {label: Application, description: "Which link or system, and why the scenario matters."}
+    validations: {required: true}
+  - type: input
+    id: code
+    attributes: {label: Code, description: "Family, N, K, construction. Or only N and K if the family is free."}
+    validations: {required: true}
+  - type: input
+    id: channel
+    attributes: {label: Channel and interface, placeholder: "BPSK over AWGN, soft input, N LLRs per clock cycle"}
+  - type: textarea
+    id: constraints
+    attributes: {label: Constraints, description: "Throughput, error rate at a given Eb/N0, latency, target class, verification level."}
+    validations: {required: true}
+  - type: textarea
+    id: bench
+    attributes: {label: AFF3CT bench, description: "Command line of the reference curve, and the harness if one exists.", render: bash}
+  - type: textarea
+    id: questions
+    attributes: {label: Open questions}

@@ -1,0 +1,23 @@
+title: SOMS algorithm, QC-LDPC decoder (Verma and Shrestha)
+kind: literature
+date: '2022'
+authors:
+- Verma
+- Shrestha
+source:
+  paper: Low Computational-Complexity SOMS-Algorithm and High-Throughput Decoder Architecture for QC-LDPC Codes,
+    IEEE TVT, 2022
+  url: https://doi.org/10.1109/tvt.2022.3203802
+target:
+  class: FPGA
+  device: AMD Zynq UltraScale+
+  node_nm: 16
+  tool: as published
+architecture:
+  summary: 5G NR QC-LDPC, 10 iterations.
+metrics:
+  clock_mhz: 128.36
+  info_throughput_gbps: 13.3
+verification:
+  level: 3
+  notes: Numbers read in the abstract only, to be checked against the full text before any comparison. Peak throughput.

@@ -1,0 +1,53 @@
+title: Shortened polar (400,320), unrolled SC, budget 1
+kind: submitted
+date: '2026-12-18'
+authors:
+- M. Léonardon
+source:
+  repo: https://github.com/bonben/hw-aff3ct
+  commit: a06c3fc
+  path: Polar_SC
+target:
+  class: FPGA
+  device: AMD Virtex UltraScale+ XCVU13P
+  node_nm: 16
+  tool: Vivado 2024.1, out of context
+code: Polar, mother code 512 shortened by 112, Gaussian approximation at Eb/N0 = 5 dB, no CRC
+architecture:
+  summary: Fully unrolled SC, one codeword per clock cycle. Shortened positions enter as saturated LLRs.
+  quantization: sign-magnitude, 4-bit channel LLRs, 6-bit internal LLRs
+  parameters: budget 1
+metrics:
+  clock_mhz: 500
+  coded_throughput_gbps: 200.0
+  info_throughput_gbps: 160.0
+  latency_cycles: 203
+  lut: 22388
+  ff: 33459
+  bram: 138
+verification:
+  level: 3
+  frames: 2000
+  mismatches: 0
+  notes: 'RTL identical to the bit-accurate model on 2000 frames (xsim). Place and route out of context, 2.0 ns
+    requested and met, estimated fmax 562 MHz; throughput reported at 500 MHz. Decoder alone: the interfaces bringing
+    400 LLRs per cycle are not counted.'
+fer:
+- - 3.0
+  - 0.437
+- - 3.5
+  - 0.1727
+- - 4.0
+  - 0.03877
+- - 4.5
+  - 0.008347
+- - 5.0
+  - 0.0008577
+- - 5.5
+  - 0.0001368
+- - 6.0
+  - 1.414e-05
+- - 6.5
+  - 1.603e-06
+- - 7.0
+  - 2.7e-07
